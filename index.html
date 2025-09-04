@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>เกมวิ่งตอบคำถาม ประวัติศาสตร์จีน</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Login Screen -->
+      <section id="login-screen" class="screen">
+        <div class="card">
+          <h1>เข้าสู่ระบบเพื่อเริ่มเกม</h1>
+          <form id="login-form">
+            <label>
+              ชื่อผู้ใช้
+              <input type="text" id="username" placeholder="กรอกชื่อผู้ใช้" required />
+            </label>
+            <label>
+              รหัสผ่าน (ตัวอย่าง ใช้ได้ทุกค่า)
+              <input type="password" id="password" placeholder="รหัสผ่าน" />
+            </label>
+            <div class="row">
+              <label class="grow">
+                เวลาเล่น (นาที)
+                <input type="number" id="minutes" min="1" max="60" value="3" required />
+              </label>
+              <label class="grow">
+                ความยาก
+                <select id="difficulty">
+                  <option value="easy">ง่าย</option>
+                  <option value="normal" selected>ปกติ</option>
+                  <option value="hard">ยาก</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="primary">เริ่มเกม</button>
+          </form>
+
+          <hr class="sep" />
+          <section aria-labelledby="lb-title" class="leaderboard">
+            <h2 id="lb-title">กระดานผู้นำ</h2>
+            <ol id="leaderboard-list" class="lb-list"></ol>
+          </section>
+        </div>
+      </section>
+
+      <!-- Game Screen -->
+      <section id="game-screen" class="screen hidden">
+        <header class="hud">
+          <div>ผู้เล่น: <span id="hud-user">-</span></div>
+          <div>เวลา: <span id="hud-time">00:00</span></div>
+          <div>คะแนน: <span id="hud-score">0</span></div>
+          <div class="row" style="gap:8px">
+            <button id="sound-toggle" class="ghost" aria-pressed="false">เสียง: เปิด</button>
+            <button id="logout" class="ghost">ออกจากระบบ</button>
+          </div>
+        </header>
+        <canvas id="game" width="900" height="450" aria-label="พื้นที่เกม"></canvas>
+        <button id="btn-jump" class="floating primary" aria-label="กระโดด">⤴️ กระโดด</button>
+      </section>
+
+      <!-- Modal: Quiz -->
+      <div id="quiz-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+        <div class="modal-card">
+          <h2 id="quiz-title">ตอบคำถามประวัติศาสตร์จีน</h2>
+          <p id="quiz-question">คำถาม...</p>
+          <div id="quiz-options" class="options"></div>
+          <div id="quiz-feedback" class="feedback"></div>
+          <div class="modal-actions">
+            <button id="quiz-next" class="primary" disabled>ต่อไป</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Game Over -->
+      <div id="over-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+        <div class="modal-card">
+          <h2 id="over-title">จบเกม</h2>
+          <p>สรุปผลของคุณ</p>
+          <p>ผู้เล่น: <strong id="over-user">-</strong></p>
+          <p>คะแนนรวม: <strong id="over-score">0</strong></p>
+          <section aria-labelledby="over-lb-title" class="leaderboard small">
+            <h3 id="over-lb-title">กระดานผู้นำ (Top 10)</h3>
+            <ol id="over-leaderboard-list" class="lb-list"></ol>
+          </section>
+          <div class="modal-actions">
+            <button id="restart" class="primary">เล่นอีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+  </html>
